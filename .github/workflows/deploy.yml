@@ -1,4 +1,9 @@
-name: Build and publish site
+name: Publicar redirección a la web principal
+
+# El catálogo de tragos se mudó a https://ilteggianese.com/recetas/
+# Esta rama publica solo una redirección permanente (301) para que
+# tragos.ilteggianese.com siga funcionando y lleve a las recetas nuevas.
+# El código React anterior queda en el repositorio como historial.
 
 on:
   push:
@@ -9,31 +14,17 @@ permissions:
   contents: write
 
 jobs:
-  build-and-deploy:
+  deploy:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Set up Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Build
-        run: npm run build
-
-      - name: Publish dist/ to hostinger-deploy branch
+      - name: Publish redirect/ to hostinger-deploy branch
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./dist
+          publish_dir: ./redirect
           publish_branch: hostinger-deploy
           # Sin force_orphan: historial normal, para que el "pull" que hace
-          # Hostinger pueda hacer fast-forward. Con force_orphan cada deploy
-          # reescribía la rama entera, y un git pull normal no puede
-          # fast-forwardear contra una rama sin ancestro en común.
+          # Hostinger pueda hacer fast-forward.

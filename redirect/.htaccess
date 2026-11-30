@@ -1,0 +1,7 @@
+# tragos.ilteggianese.com se mudó a la web principal.
+# Redirección permanente (301): los enlaces, QR y posiciones en Google
+# pasan a https://ilteggianese.com/recetas/
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^ https://ilteggianese.com/recetas/ [R=301,L]
+</IfModule>
